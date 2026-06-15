@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מעקב משימות וואטסאפ - אלמנטרי וחיים</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<div class="a11y-toolbar" role="toolbar" aria-label="הגדרות נגישות">
+  <span class="a11y-toolbar-label" aria-hidden="true">נגישות:</span>
+  <button id="fontDecreaseBtn" class="a11y-btn" type="button" aria-label="הקטן גודל טקסט">א−</button>
+  <button id="fontResetBtn" class="a11y-btn" type="button" aria-label="גודל טקסט רגיל">א</button>
+  <button id="fontIncreaseBtn" class="a11y-btn" type="button" aria-label="הגדל גודל טקסט">א+</button>
+  <button id="contrastBtn" class="a11y-btn" type="button" aria-pressed="false">
+    <span aria-hidden="true">◐</span> ניגודיות גבוהה
+  </button>
+  <button id="themeBtn" class="a11y-btn" type="button" aria-pressed="false">
+    <span aria-hidden="true">🌙</span> מצב כהה
+  </button>
+</div>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-icon" aria-hidden="true">💬</div>
+    <h1>מעקב משימות וואטסאפ</h1>
+    <p class="subtitle">כל המשימות שמתקבלות בנייד "אלמנטרי" ובנייד "חיים" - במקום אחד, עם שיוך לנציג, ימים שעברו מקבלת המשימה וסטטוס מעודכן</p>
+  </div>
+</header>
+
+<main class="container" id="main-content">
+
+  <!-- Dashboard -->
+  <section class="card dashboard-card" aria-labelledby="dash-title">
+    <h2 id="dash-title"><span class="step-badge" aria-hidden="true">📊</span> דשבורד כללי</h2>
+    <div class="stats-grid" aria-live="polite">
+      <div class="stat stat-total">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">משימות פתוחות</div>
+      </div>
+      <div class="stat stat-done">
+        <div class="stat-value" id="statDone">0</div>
+        <div class="stat-label">הושלמו</div>
+      </div>
+      <div class="stat stat-progress">
+        <div class="stat-value" id="statOverdue">0</div>
+        <div class="stat-label">דורשות תשומת לב (3+ ימים)</div>
+      </div>
+      <div class="stat stat-pending">
+        <div class="stat-value" id="statAvgDays">0</div>
+        <div class="stat-label">ימים בהמתנה בממוצע</div>
+      </div>
+    </div>
+
+    <h3 class="feedback-title">חלוקה לפי נציג</h3>
+    <div id="repSummary" class="rep-summary" aria-live="polite"></div>
+  </section>
+
+  <!-- Add task -->
+  <section class="card add-card" aria-labelledby="add-title">
+    <h2 id="add-title"><span class="step-badge" aria-hidden="true">➕</span> משימה חדשה מוואטסאפ</h2>
+
+    <label for="taskDesc" class="textarea-label">תיאור המשימה / תוכן ההודעה</label>
+    <textarea id="taskDesc" rows="3" placeholder="לדוגמה: לקוח X מבקש הצעת מחיר לביטוח רכב חדש"></textarea>
+
+    <div class="form-grid">
+      <div>
+        <label for="taskSource">התקבל בנייד</label>
+        <select id="taskSource">
+          <option value="אלמנטרי">📱 אלמנטרי</option>
+          <option value="חיים">📱 חיים</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="taskCategory">סוג הביטוח / נושא</label>
+        <select id="taskCategory">
+          <option value="תביעות">תביעות</option>
+          <option value="ביטוח עסקי">ביטוח עסקי</option>
+          <option value="ביטוח רכב">ביטוח רכב</option>
+          <option value="ביטוח דירה">ביטוח דירה</option>
+          <option value="ביטוח חיים">ביטוח חיים</option>
+          <option value="אחר">אחר</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="taskRep">נציג מטפל</label>
+        <select id="taskRep" aria-describedby="repHint">
+          <option value="יולנד">יולנד</option>
+          <option value="עיתי">עיתי</option>
+          <option value="תהילה">תהילה</option>
+        </select>
+        <span class="hint" id="repHint">מוצע אוטומטית לפי סוג הביטוח, ניתן לשנות</span>
+      </div>
+
+      <div>
+        <label for="taskDate">תאריך קבלת המשימה</label>
+        <input type="date" id="taskDate">
+      </div>
+    </div>
+
+    <button id="addTaskBtn" class="btn primary">
+      <span aria-hidden="true">📥</span> הוספת משימה
+    </button>
+  </section>
+
+  <!-- Filters -->
+  <section class="card filters-card" aria-labelledby="filters-title">
+    <h2 id="filters-title" class="visually-hidden">סינון משימות</h2>
+    <div class="filters-row">
+      <div>
+        <label for="filterRep">נציג</label>
+        <select id="filterRep">
+          <option value="">הכל</option>
+          <option value="יולנד">יולנד</option>
+          <option value="עיתי">עיתי</option>
+          <option value="תהילה">תהילה</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterSource">נייד</label>
+        <select id="filterSource">
+          <option value="">הכל</option>
+          <option value="אלמנטרי">אלמנטרי</option>
+          <option value="חיים">חיים</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterStatus">סטטוס</label>
+        <select id="filterStatus">
+          <option value="">הכל</option>
+          <option value="not_started">לא טופל</option>
+          <option value="in_progress">בטיפול</option>
+          <option value="done">הושלם</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterSort">מיון</label>
+        <select id="filterSort">
+          <option value="days_desc">ימים שעברו (מהגבוה לנמוך)</option>
+          <option value="days_asc">ימים שעברו (מהנמוך לגבוה)</option>
+          <option value="date_desc">תאריך קבלה (חדש לישן)</option>
+          <option value="date_asc">תאריך קבלה (ישן לחדש)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Task list -->
+  <section class="card checklist-card" aria-labelledby="list-title">
+    <h2 id="list-title"><span class="step-badge" aria-hidden="true">📋</span> רשימת משימות</h2>
+    <div id="taskList" class="task-list" role="list"></div>
+    <div id="emptyState" class="empty-state">אין משימות עדיין. הוסיפו משימה חדשה מהוואטסאפ למעלה.</div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>נשמר אוטומטית בדפדפן שלך (localStorage) • "ימים שעברו" מתעדכן בכל כניסה לדף • אב-טיפוס פרונט-אנד</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
